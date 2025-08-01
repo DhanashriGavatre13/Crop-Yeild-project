@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #15cc71;
+            padding: 20px;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("{{ url_for('static', filename='images/crop10.jpeg') }}") no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(8px);
+            z-index: -1;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            margin-left: 40px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .back-button:hover {
+            background-color: #45a049;
+        }
+
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+
+    <!-- Back Button -->
+    <a href="{{ url_for('demo') }}" class="back-button">← Back</a>
+
+    <h2>📊 Crop Yield Prediction History</h2>
+    <table>
+        <tr>
+            <th>Temperature (°C)</th>
+            <th>Rainfall (mm)</th>
+            <th>Humidity (%)</th>
+            <th>Soil Type</th>
+            <th>Predicted Yield</th>
+        </tr>
+        {% for row in predictions %}
+        <tr>
+            <td>{{ row.Temperature }}</td>
+            <td>{{ row.Rainfall }}</td>
+            <td>{{ row.Humidity }}</td>
+            <td>{{ row['Soil Type'] }}</td>
+            <td>{{ row.Prediction }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

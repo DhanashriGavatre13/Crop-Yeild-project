@@ -1,0 +1,11 @@
+Temperature,Rainfall,Humidity,Soil_Type,Yield
+30,200,80,Loamy,3.5
+28,180,82,Clay,3.0
+35,220,75,Sandy,2.8
+32,210,78,Loamy,3.6
+31,190,81,Clay,3.2
+29,195,79,Sandy,2.9
+27,170,83,Loamy,3.4
+33,205,77,Clay,3.1
+36,215,76,Sandy,2.7
+30,200,80,Loamy,3.3

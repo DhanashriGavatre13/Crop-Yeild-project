@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Farming - Login</title>
+  <style>
+    /* Body and General Styles */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Gradient Background */
+    body {
+      background: linear-gradient(to right, #6ee1a1, #1dbb63);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    /* Header Styling */
+    he  header {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    font-size: 18px; /* Reduced font size */
+    padding: 8px; /* Reduced padding */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  header nav a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 10px; /* Reduced padding */
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+
+  header nav a:hover {
+    background: rgba(255,255,255,0.3);
+    border-radius: 5px;
+  }
+
+  /* Login Form Box */
+  .login-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+    /* Login Form Box */
+    .login-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
+      background-color: #f8f8f8;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+
+    .login-box input[type="text"]:focus,
+    .login-box input[type="password"]:focus {
+      border-color: #1dbb63;
+      outline: none;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 20px;
+    }
+
+    .login-box button:hover {
+      background-color: #45a049;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #555;
+      text-align: center;
+    }
+
+    .note a {
+      color: #4CAF50;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .note a:hover {
+      color: #45a049;
+    }
+
+    /* Footer Styling */
+    footer {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 20px;
+      z-index: 9;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div>
+      <h1 class="text-2xl fw-bold">🌾 Crop Yield Prediction</h1>
+     
+    </div>
+  </header>
+
+  <!-- Login Form -->
+  <div class="login-box">
+    <h2>Login to Smart Farming</h2>
+    <form action="{{ url_for('login_post') }}" method="post">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <button type="submit">Login</button>
+    </form>
+    <div class="note">
+      New to Smart Farming? <a href="{{ url_for('register') }}">Register here</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="mb-0">&copy; 2025 Crop Yield Prediction</p>
+  </footer>
+
+</body>
+</html>

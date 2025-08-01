@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Yield Prediction</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+    .background-container {
+      background: url("{{ url_for('static', filename='images/background.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      min-height: 100vh;
+    }
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+    }
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+    .card-title {
+      color: #2e7d32;
+    }
+
+    /* Custom Styling for Buttons */
+    .btn-warning-custom {
+      background-color: #f9a825;
+      color: #333;
+      font-weight: 600;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-warning-custom:hover {
+      background-color: #f57f17;
+      color: white;
+    }
+
+    /* Footer Styling */
+    footer {
+      background-color: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="background-container">
+    <div class="overlay"></div>
+    <div class="content">
+
+      <!-- Header -->
+      <header class="bg-green-800 bg-opacity-90 text-white shadow">
+        <div class="container d-flex justify-content-between align-items-center py-3">
+          <h1 class="text-2xl fw-bold">🌾 Crop Yield Prediction</h1>
+          <nav class="d-none d-md-block">
+            <a href="{{ url_for('login') }}" class="text-white me-4 hover:text-yellow-300">User</a>
+            <a href="{{ url_for('admin_login') }}" class="text-white me-4 hover:text-yellow-300">Admin</a>
+            <a href="{{ url_for('faq') }}" class="text-white me-4 hover:text-yellow-300">AI</a>
+            <a href="{{ url_for('contact') }}" class="text-white hover:text-yellow-300">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="text-center py-5 text-white" data-aos="fade-up">
+        <div class="container">
+          <h2 class="display-4 fw-bold mb-3">Smart Crop Yield Prediction</h2>
+          <p class="lead mb-4">Empower farmers with real-time insights based on weather, soil data, and AI predictions.</p>
+          <a href="{{ url_for('login') }}" class="btn btn-warning-custom px-5 py-3">Get Started</a>
+        </div>
+      </section>
+
+      <!-- About Us Section -->
+      <section class="container py-5 text-center" data-aos="fade-right">
+        <h3 class="fs-2 fw-bold mb-4 text-white">ABOUT US</h3>
+        <p class="fs-5 text-light"><b><i>Our platform offers accurate crop yield predictions by combining data from weather, soil health, and machine learning models. Designed to support modern, smart agriculture.</i></b></p>
+      </section>
+
+      <!-- Key Features Section -->
+      <section class="bg-white text-dark py-5">
+        <div class="container text-center">
+          <h3 class="fs-2 fw-bold mb-5">🌟 Key Features</h3>
+          <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col" data-aos="zoom-in">
+              <div class="card h-100 shadow rounded-4 border-0">
+                <div class="card-body">
+                  <h5 class="card-title fw-bold">🌦 Weather Integration</h5>
+                  <p class="card-text">Real-time rainfall, temperature, and humidity forecasts enhance prediction accuracy.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col" data-aos="zoom-in">
+              <div class="card h-100 shadow rounded-4 border-0">
+                <div class="card-body">
+                  <h5 class="card-title fw-bold">🌱 Soil & Crop Insights</h5>
+                  <p class="card-text">Analyzes soil quality, nutrients, and crop history for personalized recommendations.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col" data-aos="zoom-in">
+              <div class="card h-100 shadow rounded-4 border-0">
+                <div class="card-body">
+                  <h5 class="card-title fw-bold">🧠 AI-Powered Models</h5>
+                  <p class="card-text">Continuously learning ML models ensure predictions improve with more data.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <p class="mb-0">Crop Yield Prediction | Smart Farming</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- AOS Init -->
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/preline@latest/dist/preline.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    
+  
+
+    .bg-light {
+      background-color: #f9fafa;
+    }
+    .bg-primary {
+      background-color: #4ec93e;
+    }
+    .text-primary {
+      color: #4ec93e;
+    }
+    .bg-dark {
+      background-color: #3ca12e;
+    }
+  </style>
+</head>
+<body class="bg-light font-sans min-h-screen flex text-gray-900">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-primary text-white min-h-screen p-6">
+    <h2 class="text-2xl font-bold mb-6">🌿 Admin</h2>
+    <nav class="space-y-4">
+      <a href="{{ url_for('view_users') }}" class="block hover:text-yellow-300"><i data-lucide="users" class="inline w-5 h-5 mr-2"></i>Users</a>
+      <a href="{{ url_for('view_message') }}" class="block hover:text-yellow-300"><i data-lucide="mail" class="inline w-5 h-5 mr-2"></i>Contact</a>
+      <a href="{{ url_for('fertilizer_shop') }}" class="block hover:text-yellow-300"><i data-lucide="shopping-cart" class="inline w-5 h-5 mr-2"></i>Fertilizer Shop</a>
+      <a href="{{ url_for('fertilizer_info') }}" class="block hover:text-yellow-300"><i data-lucide="droplet" class="inline w-5 h-5 mr-2"></i>Fertilizer Info</a>
+      <a href="{{ url_for('gov_schemes') }}" class="block hover:text-yellow-300"><i data-lucide="briefcase" class="inline w-5 h-5 mr-2"></i>Government Schemes</a>
+      <a href="{{ url_for('pesticide_info') }}" class="block hover:text-yellow-300"><i data-lucide="shield-off" class="inline w-5 h-5 mr-2"></i>Pesticides</a>
+      <a href="{{ url_for('prediction_history') }}" class="block hover:text-yellow-300"><i data-lucide="bar-chart" class="inline w-5 h-5 mr-2"></i>Prediction Logs</a>
+      <a href="{{ url_for('admin_login') }}" class="block hover:text-yellow-300"><i data-lucide="log-out" class="inline w-5 h-5 mr-2"></i>LogOut</a>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main class="flex-1 bg-gray-100 p-10">
+   
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold text-primary">Admin Dashboard</h1>
+    </header>
+
+    <!-- Dashboard Cards -->
+    <div class="flex flex-wrap gap-6">
+      <!-- Manage Users -->
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition w-full md:w-1/3">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-semibold text-primary">Manage Users</h3>
+          <i data-lucide="users" class="w-6 h-6 text-primary"></i>
+        </div>
+        <a href="{{ url_for('view_users') }}" class="block text-white bg-primary hover:bg-dark px-4 py-2 rounded mb-2 transition">👁️ View All Users</a>
+        
+      </div>
+
+      <!-- Contact Submissions -->
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition w-full md:w-1/3">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-semibold text-primary">Contact Submissions</h3>
+          <i data-lucide="mail" class="w-6 h-6 text-primary"></i>
+        </div>
+        <a href="{{ url_for('view_message') }}" class="block text-white bg-primary hover:bg-dark px-4 py-2 rounded transition">📩 View Messages</a>
+      </div>
+
+      <!-- Prediction Logs -->
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition w-full md:w-1/3">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-semibold text-primary">Prediction Logs</h3>
+          <i data-lucide="bar-chart" class="w-6 h-6 text-primary"></i>
+        </div>
+        <a href="{{ url_for('prediction_history') }}" class="block text-white bg-primary hover:bg-dark px-4 py-2 rounded transition">📊 View History</a>
+      </div>
+
+      
+
+      <!-- Government Schemes -->
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition w-full md:w-1/3">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-semibold text-primary">Government Schemes</h3>
+          <i data-lucide="briefcase" class="w-6 h-6 text-primary"></i>
+        </div>
+        <a href="{{ url_for('view_schemes') }}" class="block text-white bg-primary hover:bg-dark px-4 py-2 rounded transition">🏛️ View Schemes</a>
+      </div>
+
+      <!-- Fertilizer Info -->
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition w-full md:w-1/3">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-semibold text-primary">Fertilizer Info</h3>
+          <i data-lucide="droplet" class="w-6 h-6 text-primary"></i>
+        </div>
+        <a href="{{ url_for('fertilizer_info') }}" class="block text-white bg-primary hover:bg-dark px-4 py-2 rounded transition">🧪 View Info</a>
+      </div>
+
+     
+      <!-- Pesticide Info -->
+      <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition w-full md:w-1/3">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-semibold text-primary">Pesticide Info</h3>
+          <i data-lucide="shield-off" class="w-6 h-6 text-primary"></i>
+        </div>
+        <a href="{{ url_for('view_pesticides') }}" class="block text-white bg-primary hover:bg-dark px-4 py-2 rounded transition">🛡️ View Pesticides</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

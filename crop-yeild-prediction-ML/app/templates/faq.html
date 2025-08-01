@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ - Crop Yield Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header */
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 18px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header .title {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    header nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    header nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    header nav a:hover {
+      color: #f9a825;
+    }
+
+    /* FAQ Section */
+    .container {
+      max-width: 800px;
+      margin: 60px auto 30px;
+      padding: 0 20px;
+    }
+
+    .faq-card {
+      background-color: white;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .accordion-button {
+      background-color: #f1f1f1;
+      color: #333;
+    }
+
+    /* Form */
+    .faq-form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+    }
+
+    .faq-form input,
+    .faq-form textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .faq-form button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .faq-form button:hover {
+      background-color: #45a049;
+    }
+
+    footer {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 14px;
+      margin-top: 60px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+      }
+
+      header .title {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+
+      header nav {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      header nav a {
+        font-size: 15px;
+      }
+
+      .container {
+        margin-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="title">🌾 Crop Yield Prediction</div>
+    <nav>
+      <a href="{{ url_for('login') }}">User</a>
+      <a href="{{ url_for('admin_login') }}">Admin</a>
+      <a href="{{ url_for('faq') }}">AI</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+  </header>
+
+  <!-- FAQ Section -->
+  <div class="container">
+    <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+
+    <div class="accordion" id="faqAccordion">
+      <div class="faq-card">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faqOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+              What is Crop Yield Prediction?
+            </button>
+          </h2>
+          <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="faqOne" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Crop yield prediction uses data such as weather patterns, soil quality, and historical crop performance to estimate the expected crop yield for a specific area. This helps farmers make informed decisions on resource allocation.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faqTwo">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+              How accurate is the prediction?
+            </button>
+          </h2>
+          <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="faqTwo" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              The prediction accuracy depends on the data quality and model used. Our AI model improves over time with more data and better weather forecasting.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faqThree">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+              Can I use this prediction for all crops?
+            </button>
+          </h2>
+          <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="faqThree" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Our system supports various crops and uses parameters specific to the crop type to generate the most accurate yield prediction. However, crop-specific data might enhance the prediction.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit a Question -->
+    <div class="faq-form">
+      <h3 class="text-center mb-4">Submit Your Question</h3>
+      <!-- <form action="#" method="POST"> -->
+      <form action="{{ url_for('submit_question') }}" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="question" rows="4" placeholder="Your Question" required></textarea>
+        <button type="submit">Submit Question</button>
+      </form>
+    </div>
+    
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Crop Yield Prediction | Smart Farming</p>
+  </footer>
+
+</body>
+</html>
